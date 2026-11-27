@@ -11,6 +11,7 @@ export interface FullPost {
   isHighlight: boolean;
   content: string;
   video: PostVideo | null;
+  quizVideo: PostVideo | null;
   readingMinutes: number;
   commentsKey: string | null;
 }

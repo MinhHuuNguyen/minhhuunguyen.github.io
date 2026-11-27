@@ -14,4 +14,5 @@ export interface PostList {
   content?: string;
   readingMinutes: number;
   video: PostVideo | null; // the `video` frontmatter; null when it is missing or malformed
+  quizVideo?: PostVideo | null; // the `quiz_video` frontmatter, same shape
 }

@@ -5,7 +5,7 @@ import { slugify } from "./seo.mjs";
 export const EN_FM_KEYS = ["title", "description", "source_path", "source_slug", "source_hash", "translated_at"];
 export const ALLOWLIST = ["Nguyễn", "Hữu", "Minh", "Hà", "Nội", "Bách", "Khoa", "Kinh", "tế", "Quốc", "dân", "Khoang", "Trời", "Của", "Bé", "Việt", "Nam", "Hiếu", "Phùng", "Théâtre", "opéra"];
 const VI_CHARS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-const PIPE = /<!-- publish:video:begin[\s\S]*?<!-- publish:video:end[^>]*-->\n?/g;
+const PIPE = /<!-- publish:(video|quiz):begin[\s\S]*?<!-- publish:\1:end[^>]*-->\n?/g;
 
 export const stripPipelineVideoBlock = (body) => String(body ?? "").replace(PIPE, "");
 export const bodyHash = (viBody) =>

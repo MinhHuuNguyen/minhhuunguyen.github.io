@@ -38,6 +38,8 @@ export type PostPageProps = {
   toc: TocItem[];
   adPlan: number[];
   video: PostVideo | null;
+  /** Video quiz của bài (front matter `quiz_video`); bài EN dựng khối từ đây như khối video. */
+  quizVideo?: PostVideo | null;
   related: PostSummary[];
   lessonNav: LessonNavProps | null;
   /** false: không quảng cáo (mặc định true). */
@@ -51,10 +53,13 @@ export type PostPageProps = {
 };
 
 /** Bố cục trang bài: mục lục 240px / bài ≤ 720px / quảng cáo 300px (≥ 1280px); hẹp hơn thì một cột. */
-export function PostLayout({ post, sections, toc, adPlan, video, related, lessonNav, ads = true, videoBlock = false, comments = null, pdf = null }: PostPageProps): ReactNode {
+export function PostLayout({ post, sections, toc, adPlan, video, quizVideo = null, related, lessonNav, ads = true, videoBlock = false, comments = null, pdf = null }: PostPageProps): ReactNode {
   const { t, locale } = useI18n();
   const [active, pick] = useActiveHeading(toc);
   const clips = video?.clips ?? [];
+  const lead = videoBlock && (video || quizVideo)
+    ? <>{video ? <VideoBlock video={video} /> : null}{quizVideo ? <VideoBlock video={quizVideo} heading="Video quiz" /> : null}</>
+    : undefined;
   return (
     <>
       <ReadingProgress />
@@ -120,7 +125,7 @@ export function PostLayout({ post, sections, toc, adPlan, video, related, lesson
             )}
             <Toc toc={toc} active={active} onPick={pick} variant="inline" />
             <VideoChapters clips={clips} className="mb-6 rounded-card bg-white p-3 shadow-card xl:hidden" />
-            <PostSections sections={sections} adPlan={ads ? adPlan : []} lead={videoBlock && video ? <VideoBlock video={video} /> : undefined} />
+            <PostSections sections={sections} adPlan={ads ? adPlan : []} lead={lead} />
             {lessonNav && <LessonNav nav={lessonNav} slug={post.slug} />}
             <div className="mt-8 xl:hidden">
               <AskAboutPost slug={post.slug} title={post.title} />

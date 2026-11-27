@@ -104,6 +104,14 @@ export function videoObjectLd(video, pageUrl) {
 const xmlEscape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** entries: [{loc, lastmod?}] -> sitemap XML (sitemaps.org 0.9). */
+/** JSON-LD of a post page: the BlogPosting, then one VideoObject per video (lecture first, then quiz). */
+export function postStructuredData(post, url, video, quizVideo) {
+  return [
+    blogPostingLd(post, url),
+    ...(video ? [videoObjectLd(video, url)] : []),
+    ...(quizVideo ? [videoObjectLd(quizVideo, url)] : []),
+  ];
+}
 export function sitemapXml(entries) {
   const urls = entries.map(
     ({ loc, lastmod }) => `  <url><loc>${xmlEscape(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`

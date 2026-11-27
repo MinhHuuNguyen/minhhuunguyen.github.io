@@ -32,4 +32,5 @@ export declare function toIsoDate(value: unknown): string | null;
 export declare function toPostVideo(v: unknown): PostVideo | null;
 export declare function blogPostingLd(post: LdPost, pageUrl: string): Record<string, unknown>;
 export declare function videoObjectLd(video: PostVideo, pageUrl: string): Record<string, unknown>;
+export declare function postStructuredData(post: unknown, url: string, video?: PostVideo | null, quizVideo?: PostVideo | null): Record<string, unknown>[];
 export declare function sitemapXml(entries: { loc: string; lastmod?: string | null }[]): string;
