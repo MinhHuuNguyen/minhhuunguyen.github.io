@@ -114,7 +114,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         reply = { id: uid(), role: "assistant", text: r.text, citations: r.citations, createdAt: now(), status: "ok" };
       } catch (e) {
         const code = e instanceof ChatError ? e.code : "network";
-        reply = { id: uid(), role: "assistant", text: errorMessage(code, lang), citations: [], createdAt: now(), status: "error", errorCode: code };
+        reply = { id: uid(), role: "assistant", text: errorMessage(code, lang, e instanceof ChatError ? e : {}), citations: [], createdAt: now(), status: "error", errorCode: code };
       }
       if (ctrl.signal.aborted && abortRef.current !== ctrl) return; // đã xoá hội thoại giữa chừng
       abortRef.current = null;

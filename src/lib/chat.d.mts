@@ -26,7 +26,9 @@ export declare const CHAT_MAX_MESSAGES: number;
 export declare class ChatError extends Error {
   code: string;
   status?: number;
-  constructor(code: string, status?: number);
+  service: string | null;
+  retryAfter: number | null;
+  constructor(code: string, status?: number, extra?: { service?: string | null; retryAfter?: number | null });
 }
 export declare function resolveChatMode(env: Record<string, string | undefined>): { mode: ChatMode; warning: string | null };
 export declare const safeUrl: (u: unknown) => string | null;
@@ -34,6 +36,6 @@ export declare function comingSoonAdapter(opts?: { delayMs?: number }): ChatAdap
 export declare function mockAdapter(fixtures?: { label: string; url: string }[]): ChatAdapter;
 export declare function mapAgentTurn(turn: unknown): ChatReply;
 export declare function agentAdapter(opts: { baseUrl: string; fetchImpl?: typeof fetch; timeoutMs?: number }): ChatAdapter;
-export declare const errorMessage: (code: string, lang: ChatLang) => string;
+export declare const errorMessage: (code: string, lang: ChatLang, extra?: { service?: string | null; retryAfter?: number | null }) => string;
 export declare function loadSession(raw: string | null): ChatSession;
 export declare const appendMessage: (s: ChatSession, m: ChatMessage) => ChatSession;
