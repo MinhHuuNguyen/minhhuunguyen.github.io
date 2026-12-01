@@ -1,4 +1,4 @@
-import { toIsoDate } from "./seo.mjs";
+import { toIsoDate } from "./iso-date.mjs";
 export function parseStat(text) {
   const m = /^(\D*?)(\d+(?:\.\d+)?)(\D*)$/.exec(String(text ?? "").trim());
   return m ? { prefix: m[1], value: Number(m[2]), suffix: m[3] } : null;

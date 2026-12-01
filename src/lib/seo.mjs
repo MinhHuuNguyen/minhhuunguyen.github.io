@@ -1,5 +1,6 @@
 // One source for the post slug, the `video` frontmatter, the JSON-LD and the sitemap.
 // Used by src/utils/posts.ts, src/pages/blog/[id].tsx and the node scripts in scripts/.
+import { toIsoDate } from "./iso-date.mjs";
 export const SITE = "https://minhhuunguyen.github.io";
 export const SITE_AUTHOR = { name: "Nguyen Huu Minh", url: SITE }; // the name README.md gives for this site
 
@@ -13,14 +14,7 @@ export function slugify(title) {
   return title ? normalizeText(title).replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, "-") : "";
 }
 
-/** "05/13/2022" (MM/DD/YYYY, the posts' format) or an ISO string -> "2022-05-13"; anything else -> null. */
-export function toIsoDate(value) {
-  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString().slice(0, 10);
-  if (typeof value !== "string") return null;
-  const us = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (us) return `${us[3]}-${us[1]}-${us[2]}`;
-  return /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : null;
-}
+export { toIsoDate };
 
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 const ISO_DURATION = /^PT(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+S)?$/;
