@@ -33,7 +33,7 @@ export function getSiteData(opts = {}) {
   const today = opts.today ? new Date(`${opts.today}T00:00:00Z`) : new Date();
   const [y, m] = site.person.careerStart.split("-").map(Number);
   const careerYears = Math.floor((today.getUTCFullYear() * 12 + today.getUTCMonth() - (y * 12 + (m - 1))) / 12);
-  const summary = ({ content, filePath, video, ...rest }) => ({ ...rest, filePath: "", hasVideo: !!video });
+  const summary = ({ content, filePath, video, quizVideo, ...rest }) => ({ ...rest, filePath: "", hasVideo: !!video });
   const data = {
     postsSummary: posts.map(summary),
     postBySlug: (slug) => posts.find((p) => p.slug === slug) ?? null,

@@ -19,9 +19,9 @@ import { getSiteData, withNav } from "@/lib/site-data.mjs";
 import { withLocale } from "@/lib/with-locale";
 import adsConfig from "@/utils/data/ads.json";
 type Props = PostPageProps & { navCounts: { videos: number }; alternates: { vi: string; en: string }; viSlug: string };
-export default function EnBlog({ post, sections, toc, adPlan, video, related, lessonNav, ads, viSlug, comments, pdf }: Props) {
+export default function EnBlog({ post, sections, toc, adPlan, video, quizVideo, related, lessonNav, ads, viSlug, comments, pdf }: Props) {
   const url = `${SITE}/en/blog/${post.slug}`;
-  const structuredData = [blogPostingLdEn(post, url, `${SITE}/blog/${viSlug}`), ...(video ? [videoObjectLd(video, url)] : [])];
+  const structuredData = [blogPostingLdEn(post, url, `${SITE}/blog/${viSlug}`), ...(video ? [videoObjectLd(video, url)] : []), ...(quizVideo ? [videoObjectLd(quizVideo, url)] : [])];
   const image = post.banner_url
     ? { url: post.banner_url, alt: post.title }
     : { url: `${SITE}/img/og-default.jpg`, width: 1200, height: 630, alt: post.title };
@@ -40,7 +40,7 @@ export default function EnBlog({ post, sections, toc, adPlan, video, related, le
       />
       <JsonLd data={structuredData} />
       {ads && <AdsScript />}
-      <PostLayout post={post} sections={sections} toc={toc} adPlan={adPlan} video={video} related={related} lessonNav={lessonNav} ads={ads} videoBlock comments={comments} pdf={pdf} />
+      <PostLayout post={post} sections={sections} toc={toc} adPlan={adPlan} video={video} quizVideo={quizVideo} related={related} lessonNav={lessonNav} ads={ads} videoBlock comments={comments} pdf={pdf} />
     </>
   );
 }
@@ -60,7 +60,7 @@ export const getStaticProps = withLocale<Props>("en", async ({ params }) => {
   const lessons = nav ? paths.find((p) => p.slug === nav.path.slug)?.lessons ?? [] : [];
   // Bài liên quan chỉ lấy trong các bài đã dịch (cùng ngôn ngữ).
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const enSummary = data.en.posts.map(({ content, video, ...rest }) => ({ ...rest, filePath: "", tags: rest.tags ?? [], hasVideo: !!video }));
+  const enSummary = data.en.posts.map(({ content, video, quizVideo, ...rest }) => ({ ...rest, filePath: "", tags: rest.tags ?? [], hasVideo: !!video }));
   const pathOfSlug = (slug: string) => {
     const vi = data.postPairs.enToVi[slug];
     return paths.find((p) => p.lessons.some((l) => l.slug === vi))?.slug ?? null;
@@ -84,6 +84,7 @@ export const getStaticProps = withLocale<Props>("en", async ({ params }) => {
       toc,
       adPlan: ads ? planInArticleAds(sections, AD_PACKAGES[adsConfig.package as keyof typeof AD_PACKAGES]) : [],
       video: post.video ?? null,
+      quizVideo: post.quizVideo ?? null,
       pdf: pdfHrefFor(post, "en"),
       related: relatedSlugs.map((s) => ({ ...enSummary.find((p) => p.slug === s)!, href: `/en/blog/${s}` })),
       lessonNav: nav ? { ...nav, lessons: lessons.map((l) => ({ slug: l.slug, available: l.available })) } : null,

@@ -30,12 +30,14 @@ export function readAllPosts(root = "posts", extraRoot = process.env.POSTS_EXTRA
     if (d.is_published !== true) continue;
     const video = toPostVideo(d.video);
     if (d.video !== undefined && video === null) console.warn(`[posts] Bỏ qua frontmatter video không hợp lệ: ${file}`);
+    const quizVideo = toPostVideo(d.quiz_video);
+    if (d.quiz_video !== undefined && quizVideo === null) console.warn(`[posts] Bỏ qua frontmatter quiz_video không hợp lệ: ${file}`);
     const slug = slugify(d.title);
     if (!slug) continue;
     posts.push({
       time: d.time || new Date(0).toISOString(), title: d.title || "Untitled", description: d.description || "No description",
       banner_url: d.banner_url || "", tags: d.tags || null, slug, filePath: file, relPath: path.relative(base, file).split(path.sep).join("/"), isHighlight: d.is_highlight || false,
-      content: parsed.content || "", video, readingMinutes: readingMinutes(parsed.content),
+      content: parsed.content || "", video, quizVideo, readingMinutes: readingMinutes(parsed.content),
       commentsKey: typeof d.comments_key === "string" ? d.comments_key : null,
     });
   }

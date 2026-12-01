@@ -39,26 +39,29 @@ export function validateManualVideos(json) {
 
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const bi = (vi, en) => ({ vi, en: en ?? vi });
+function addPostVideo(put, p, v, label, meta) {
+  const post = { slug: p.slug, title: p.title };
+  const base = (p.tags ?? []).filter((t) => t !== "series");
+  const tags = label ? [...base, label.toLowerCase()] : base;
+  put({ key: `youtube:${v.youtube_id}`, platform: "youtube", id: v.youtube_id, ...videoUrls("youtube", v.youtube_id),
+    title: bi(label ? `${p.title} · ${label}` : v.name), description: bi(v.description), publishedAt: v.upload_date, duration: v.duration,
+    thumbnail: v.thumbnail_url || ytThumb(v.youtube_id), tags, post, chapters: v.clips.map(({ name, start }) => ({ name, start })), source: "post" });
+  v.shorts.forEach((s, i) => {
+    if (s.youtube_id) put({ key: `youtube_short:${s.youtube_id}`, platform: "youtube_short", id: s.youtube_id, ...videoUrls("youtube_short", s.youtube_id),
+      title: bi(`${p.title} · ${label ? `${label} ` : ""}Short ${i + 1}`), description: null, publishedAt: v.upload_date, duration: null,
+      thumbnail: ytThumb(s.youtube_id), tags, post, chapters: [], source: "post" });
+    const tt = tiktokIdFromUrl(s.tiktok_url);
+    if (tt) put({ key: `tiktok:${tt}`, platform: "tiktok", id: tt, ...videoUrls("tiktok", tt, s.tiktok_url),
+      title: bi(`${p.title} · ${label ? `${label} ` : ""}TikTok`), description: null, publishedAt: v.upload_date, duration: null,
+      thumbnail: meta[`tiktok:${tt}`]?.thumbnail ?? null, tags, post, chapters: [], source: "post" });
+  });
+}
 export function collectVideos(posts, manual, meta = {}) {
   const map = new Map();
   const put = (item) => map.set(item.key, item);
   for (const p of posts) {
-    const v = p.video;
-    if (!v) continue;
-    const post = { slug: p.slug, title: p.title };
-    const tags = (p.tags ?? []).filter((t) => t !== "series");
-    put({ key: `youtube:${v.youtube_id}`, platform: "youtube", id: v.youtube_id, ...videoUrls("youtube", v.youtube_id),
-      title: bi(v.name), description: bi(v.description), publishedAt: v.upload_date, duration: v.duration,
-      thumbnail: v.thumbnail_url || ytThumb(v.youtube_id), tags, post, chapters: v.clips.map(({ name, start }) => ({ name, start })), source: "post" });
-    v.shorts.forEach((s, i) => {
-      if (s.youtube_id) put({ key: `youtube_short:${s.youtube_id}`, platform: "youtube_short", id: s.youtube_id, ...videoUrls("youtube_short", s.youtube_id),
-        title: bi(`${p.title} · Short ${i + 1}`), description: null, publishedAt: v.upload_date, duration: null,
-        thumbnail: ytThumb(s.youtube_id), tags, post, chapters: [], source: "post" });
-      const tt = tiktokIdFromUrl(s.tiktok_url);
-      if (tt) put({ key: `tiktok:${tt}`, platform: "tiktok", id: tt, ...videoUrls("tiktok", tt, s.tiktok_url),
-        title: bi(`${p.title} · TikTok`), description: null, publishedAt: v.upload_date, duration: null,
-        thumbnail: meta[`tiktok:${tt}`]?.thumbnail ?? null, tags, post, chapters: [], source: "post" });
-    });
+    if (p.video) addPostVideo(put, p, p.video, null, meta);
+    if (p.quizVideo) addPostVideo(put, p, p.quizVideo, "Quiz", meta);
   }
   for (const m of manual) {
     const id = m.platform === "tiktok" ? tiktokIdFromUrl(m.ref) : m.ref;
