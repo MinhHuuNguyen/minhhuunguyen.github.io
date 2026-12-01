@@ -6,9 +6,10 @@ const SEO: DefaultSeoProps = {
   titleTemplate: "%s | MinhHuuNguyen",
   openGraph: {
     type: "website",
-    locale: "en",
+    locale: "vi_VN",
     url: "https://minhhuunguyen.github.io",
     siteName: "MinhHuuNguyen",
+    images: [{ url: "https://minhhuunguyen.github.io/img/og-default.jpg", width: 1200, height: 630, alt: "MinhHuuNguyen" }],
   },
   twitter: {
     cardType: "summary_large_image",

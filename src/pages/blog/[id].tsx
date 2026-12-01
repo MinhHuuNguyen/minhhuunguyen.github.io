@@ -26,6 +26,9 @@ export default function Blog(props: Props | PlaceholderProps) {
   const { post, sections, toc, adPlan, video, related, lessonNav, comments, pdf } = props;
   const url = `${SITE}/blog/${post.slug}`;
   const structuredData = [blogPostingLd(post, url), ...(video ? [videoObjectLd(video, url)] : [])];
+  const image = post.banner_url
+    ? { url: post.banner_url, alt: post.title }
+    : { url: `${SITE}/img/og-default.jpg`, width: 1200, height: 630, alt: post.title };
   return (
     <>
       <DefaultSeo {...SEO} title={post.title} />
@@ -35,10 +38,16 @@ export default function Blog(props: Props | PlaceholderProps) {
         openGraph={{
           url,
           type: "article",
+          locale: "vi_VN",
           title: post.title,
           description: post.description,
-          images: post.banner_url ? [{ url: post.banner_url }] : [],
+          images: [image],
         }}
+        additionalMetaTags={[
+          { name: "twitter:title", content: post.title },
+          { name: "twitter:description", content: post.description },
+          { name: "twitter:image", content: image.url },
+        ]}
       />
       <JsonLd data={structuredData} />
       <AdsScript />

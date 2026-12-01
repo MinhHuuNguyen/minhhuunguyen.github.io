@@ -22,13 +22,21 @@ type Props = PostPageProps & { navCounts: { videos: number }; alternates: { vi: 
 export default function EnBlog({ post, sections, toc, adPlan, video, related, lessonNav, ads, viSlug, comments, pdf }: Props) {
   const url = `${SITE}/en/blog/${post.slug}`;
   const structuredData = [blogPostingLdEn(post, url, `${SITE}/blog/${viSlug}`), ...(video ? [videoObjectLd(video, url)] : [])];
+  const image = post.banner_url
+    ? { url: post.banner_url, alt: post.title }
+    : { url: `${SITE}/img/og-default.jpg`, width: 1200, height: 630, alt: post.title };
   return (
     <>
       <DefaultSeo {...SEO} title={post.title} />
       <NextSeo
         canonical={url}
         description={post.description}
-        openGraph={{ url, type: "article", title: post.title, description: post.description, images: post.banner_url ? [{ url: post.banner_url }] : [] }}
+        openGraph={{ url, type: "article", locale: "en_US", title: post.title, description: post.description, images: [image] }}
+        additionalMetaTags={[
+          { name: "twitter:title", content: post.title },
+          { name: "twitter:description", content: post.description },
+          { name: "twitter:image", content: image.url },
+        ]}
       />
       <JsonLd data={structuredData} />
       {ads && <AdsScript />}
