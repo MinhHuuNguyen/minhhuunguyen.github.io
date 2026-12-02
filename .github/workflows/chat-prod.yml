@@ -1,0 +1,36 @@
+# Tầng 4 của bộ test production: hỏi câu canary trên site thật sau khi nextjs.yml deploy xong.
+# Workflow riêng (workflow_run) nên không chặn deploy; chat chưa bật (vars.CHAT_MODE != agent) thì bỏ qua.
+name: Chat production check
+on:
+  workflow_run:
+    workflows: ["Deploy Next.js site to Pages"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chat-prod:
+    if: ${{ vars.CHAT_MODE == 'agent' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+      - run: npx playwright install --with-deps chromium
+      - name: Run chat-prod spec
+        env:
+          PROD_BASE_URL: ${{ vars.SITE_URL || 'https://minhhuunguyen.github.io' }}
+        run: yarn e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: chat-prod-traces
+          path: test-results
