@@ -11,7 +11,7 @@
     "build:pdf": "node scripts/build-pdfs.mjs",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test scripts/*.test.mjs",
+    "test": "node --test scripts/*.test.mjs packages/chat-ui/test/*.test.mjs",
     "test:pdf": "node --test --test-concurrency=1 scripts/pdf-int/*.mjs",
     "e2e": "playwright test",
     "e2e:static": "E2E_STATIC=1 playwright test",

@@ -1,0 +1,13 @@
+{
+  "name": "@minhhuunguyen/chat-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/react/index.ts",
+    "./core": "./src/core/index.mjs",
+    "./styles.css": "./src/styles/chat-ui.css"
+  },
+  "peerDependencies": { "react": ">=18", "react-dom": ">=18" },
+  "scripts": { "build:embed": "node scripts/build-embed.mjs", "test": "node --test test/*.test.mjs" }
+}
