@@ -27,6 +27,11 @@ test("Mở toàn màn hình tới /ask?c=…, không có header của site, cùn
   await expect(page.locator('[data-chat-view="full"]')).toBeVisible();
   await expect(page.getByText("Bỏ qua tới nội dung")).toHaveCount(0);
   await expect(page.locator('[data-role="user"]')).toHaveText(["Xin chào"]);
+  await page.getByRole("button", { name: "Cuộc trò chuyện mới" }).first().click();
+  await page.getByRole("textbox", { name: "Câu hỏi" }).fill("Câu mới");
+  await page.keyboard.press("Enter");
+  await expect(page.locator('[data-role="user"]')).toHaveText(["Câu mới"]);
+  await expect(page.locator("[data-conversation]")).toHaveText(["Câu mới", "Xin chào"]);
   await page.getByRole("button", { name: "Thu nhỏ" }).click();
   await expect(page).not.toHaveURL(/\/ask/);
 });

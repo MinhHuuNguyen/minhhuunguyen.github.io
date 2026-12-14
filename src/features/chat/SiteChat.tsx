@@ -33,9 +33,13 @@ function Wiring({ bridge, children }: { bridge: Bridge; children: ReactNode }) {
   useEffect(() => {
     clearContext();
   }, [router.asPath, clearContext]);
+  // ?c=<id> opens that conversation once; a later "new conversation" on the same URL must stick.
   const wanted = typeof router.query.c === "string" ? router.query.c : null;
+  const applied = useRef<string | null>(null);
   useEffect(() => {
-    if (wanted && conversations.some((c) => c.id === wanted)) select(wanted);
+    if (!wanted || applied.current === wanted || !conversations.some((c) => c.id === wanted)) return;
+    applied.current = wanted;
+    select(wanted);
   }, [wanted, conversations, select]);
   return <>{children}</>;
 }
