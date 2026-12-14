@@ -22,3 +22,10 @@ test("axe: phần thảo luận ở trang bài không có lỗi serious/critical
   const r = await new AxeBuilder({ page }).include("[data-comments]").withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
 });
+test("axe: bubble chat đang mở không có lỗi serious/critical", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Hỏi AI" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  const r = await new AxeBuilder({ page }).include('[data-chat-view="bubble"]').withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+});
