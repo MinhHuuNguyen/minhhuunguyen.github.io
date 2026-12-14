@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-data.mjs --offline",
+    "predev": "node scripts/build-data.mjs --offline && node packages/chat-ui/scripts/build-embed.mjs --out public/chat-ui",
     "dev": "next dev",
-    "prebuild": "node scripts/build-data.mjs",
+    "prebuild": "node scripts/build-data.mjs && node packages/chat-ui/scripts/build-embed.mjs --out public/chat-ui",
     "build": "next build",
     "postbuild": "node scripts/check-out.mjs && node scripts/check-bundle.mjs",
     "build:pdf": "node scripts/build-pdfs.mjs",
@@ -41,7 +41,8 @@
     "react-dom": "18.2.0",
     "react-is": "^18.2.0",
     "sharp": "0.35.5",
-    "typescript": "5.4.5"
+    "typescript": "5.4.5",
+    "@minhhuunguyen/chat-ui": "0.1.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -54,6 +55,7 @@
     "@types/markdown-it": "^14.1.1",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "autoprefixer": "^10.4.14",
+    "esbuild": "0.28.2",
     "pdfjs-dist": "^6.5.438",
     "postcss": "^8.4.24",
     "puppeteer": "^25.1.0",
@@ -61,5 +63,8 @@
     "serve": "14.2.7",
     "tailwindcss": "3.4.19",
     "webpack": "^5"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

@@ -43,7 +43,7 @@ export const MESSAGES = { vi, en };
 export function t(lang, key, vars = {}, overrides = {}) {
   const l = MESSAGES[lang] ? lang : "vi";
   const text = overrides[l]?.[key] ?? MESSAGES[l][key] ?? MESSAGES.vi[key] ?? key;
-  return text.replace(/\{(\w+)\}/g, (_, name) => (vars[name] ?? `{${name}}`));
+  return text.replace(/\{(\w+)}/g, (_, name) => (vars[name] ?? `{${name}}`));
 }
 
 export function waitText(sec, lang) {

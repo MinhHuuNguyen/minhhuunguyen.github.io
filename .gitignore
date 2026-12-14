@@ -52,3 +52,4 @@ next-env.d.ts
 # PDF cache (scripts/build-pdfs.mjs)
 /.pdf-cache
 /.next-e2e-agent/
+/public/chat-ui/

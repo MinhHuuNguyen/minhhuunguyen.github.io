@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   distDir: process.env.NEXT_DIST_DIR || ".next", // e2e chạy thêm một dev server (chế độ chat agent) nên cần thư mục riêng
+  transpilePackages: ["@minhhuunguyen/chat-ui"],
   output: "export", // enables static exports
   images: {
     remotePatterns: [{ protocol: "https", hostname: "raw.githubusercontent.com" }],
