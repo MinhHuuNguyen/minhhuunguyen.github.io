@@ -60,7 +60,7 @@ const htmlFiles = [];
 const walk = (dir) => {
   for (const e of fs.readdirSync(path.join(OUT, dir), { withFileTypes: true })) {
     const rel = path.posix.join(dir, e.name);
-    if (e.isDirectory()) { if (rel !== "_next") walk(rel); } else if (e.name.endsWith(".html")) htmlFiles.push(rel);
+    if (e.isDirectory()) { if (rel !== "_next" && rel !== "chat-ui") walk(rel); } else if (e.name.endsWith(".html")) htmlFiles.push(rel);
   }
 };
 walk(".");

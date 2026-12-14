@@ -35,3 +35,8 @@
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { margin: 0; }
 }
+/* Theme of @minhhuunguyen/chat-ui: the site's own colours (html raises the specificity over the package defaults). */
+html .cu-root {
+  --cu-accent: theme(colors.blue.900); --cu-text: theme(colors.ink.900); --cu-bg: theme(colors.surface.50);
+  --cu-border: theme(colors.line.light); --cu-font: var(--font-sans); --cu-shadow: theme(boxShadow.card);
+}

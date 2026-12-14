@@ -1,5 +1,5 @@
 import { PillButton } from "@/components/ui/Button";
-import { useChat } from "@/features/chat/ChatProvider";
+import { useChat } from "@/features/chat/SiteChat";
 import { useI18n } from "@/libs/i18n/I18nContext";
 import { SITE } from "@/lib/seo.mjs";
 

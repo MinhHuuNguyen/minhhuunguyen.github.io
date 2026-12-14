@@ -1,8 +1,9 @@
 import "@/styles/globals.css";
+import "@minhhuunguyen/chat-ui/styles.css";
 import { sans } from "@/styles/fonts";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SearchProvider } from "@/features/search/SearchProvider";
-import { ChatProvider } from "@/features/chat/ChatProvider";
+import { SiteChatProvider } from "@/features/chat/SiteChat";
 
 import type { AppProps } from "next/app";
 
@@ -17,6 +18,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
 
 export default function App({ Component, pageProps }: AppProps) {
+  const bare = (Component as { bare?: boolean }).bare === true;
   const router = useRouter();
 
   useEffect(() => {
@@ -53,14 +55,18 @@ export default function App({ Component, pageProps }: AppProps) {
       )}
 
       <I18nProvider locale={pageProps.locale} alternates={pageProps.alternates}>
-        {/* ChatProvider bọc ngoài: bảng ⌘K (trong SearchProvider) cần mở chat */}
-        <ChatProvider>
+        {/* SiteChatProvider bọc ngoài: bảng ⌘K (trong SearchProvider) cần mở chat */}
+        <SiteChatProvider>
           <SearchProvider>
-            <SiteLayout navCounts={pageProps.navCounts}>
+            {bare ? (
               <Component {...pageProps} />
-            </SiteLayout>
+            ) : (
+              <SiteLayout navCounts={pageProps.navCounts}>
+                <Component {...pageProps} />
+              </SiteLayout>
+            )}
           </SearchProvider>
-        </ChatProvider>
+        </SiteChatProvider>
       </I18nProvider>
     </>
   );

@@ -4,7 +4,7 @@ import { Command } from "cmdk";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Search, Sparkles } from "lucide-react";
 import { navigate } from "@/components/ui/AppLink";
-import { useChat } from "@/features/chat/ChatProvider";
+import { useChat } from "@/features/chat/SiteChat";
 import { track } from "@/lib/analytics";
 import { localizePath } from "@/lib/locale-routes.mjs";
 import type { SearchDocType } from "@/lib/search.mjs";
