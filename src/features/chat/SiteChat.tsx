@@ -28,11 +28,11 @@ interface Bridge {
 
 function Wiring({ bridge, children }: { bridge: Bridge; children: ReactNode }) {
   const router = useRouter();
-  const { open, clearContext, select, conversations } = useChatUI();
+  const { open, setContext, select, conversations } = useChatUI();
   bridge.open = open;
   useEffect(() => {
-    clearContext();
-  }, [router.asPath, clearContext]);
+    setContext(null);
+  }, [router.asPath, setContext]);
   // ?c=<id> opens that conversation once; a later "new conversation" on the same URL must stick.
   const wanted = typeof router.query.c === "string" ? router.query.c : null;
   const applied = useRef<string | null>(null);
